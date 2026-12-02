@@ -1,0 +1,145 @@
+/* IFS Consultants · Study in Ireland landing page */
+:root {
+  --canvas: #FAFBF9;
+  --card: #FFFFFF;
+  --ink: #132019;
+  --muted: #57665E;
+  --line: #E2E8E3;
+  --brand: #006B45;
+  --lime: #A3F06E;
+  --lime-hover: #8FE654;
+  --mint: #EBF7E3;
+  --dark: #141E19;
+  --orange: #FF883E;
+  --radius: 16px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--brand); }
+img { max-width: 100%; display: block; }
+h1, h2, h3 { text-wrap: balance; margin: 0; }
+p { margin: 0; }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); }
+.section { padding-top: 56px; }
+.section-title { font-size: 34px; font-weight: 800; margin: 8px 0 28px; }
+.muted { color: var(--muted); }
+
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px;
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s var(--ease);
+}
+.card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(19, 32, 25, .08); border-color: #cfd9d1; }
+
+.step-num {
+  width: 32px; height: 32px; border-radius: 999px; background: var(--brand); color: #fff;
+  font-weight: 700; display: flex; align-items: center; justify-content: center;
+}
+
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 22px; border-radius: 999px; border: 0;
+  background: var(--lime); color: var(--ink);
+  font-family: inherit; font-weight: 700; font-size: 14px; line-height: 1; text-decoration: none; cursor: pointer;
+  transition: background-color .25s var(--ease), transform .25s var(--ease), box-shadow .25s var(--ease);
+}
+.btn:hover { background: var(--lime-hover); transform: translateY(-2px); box-shadow: 0 8px 18px rgba(143, 230, 84, .35); }
+.btn:active { transform: translateY(0); }
+.btn:disabled { opacity: .6; cursor: wait; transform: none; box-shadow: none; }
+.btn-ghost { background: var(--card); border: 1px solid var(--line); color: var(--ink); }
+.btn-ghost:hover { background: #fff; border-color: var(--ink); box-shadow: none; }
+
+.nav-link { color: var(--ink); text-decoration: none; position: relative; padding: 4px 0; }
+.nav-link::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--brand);
+  transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease);
+}
+.nav-link:hover::after { transform: scaleX(1); }
+
+details.card summary { cursor: pointer; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+details.card summary::-webkit-details-marker { display: none; }
+details.card summary::after { content: "+"; font-size: 20px; line-height: 1; color: var(--brand); transition: transform .3s var(--ease); }
+details.card[open] summary::after { transform: rotate(45deg); }
+details.card .answer { overflow: hidden; }
+details.card[open] .answer { animation: slideDown .35s var(--ease); }
+@keyframes slideDown { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+.field { display: block; font-size: 13px; font-weight: 600; }
+.field input {
+  display: block; width: 100%; margin-top: 6px; padding: 12px 14px; border-radius: 12px;
+  border: 1px solid #57665E; background: #132019; color: #fff; font: inherit; font-size: 15px;
+  transition: border-color .25s var(--ease), box-shadow .25s var(--ease);
+}
+.field input:focus { outline: none; border-color: var(--lime); box-shadow: 0 0 0 3px rgba(163, 240, 110, .25); }
+.field input.invalid { border-color: var(--orange); }
+
+.consent { font-size: 13px; color: #D5DDD8; display: flex; gap: 10px; align-items: flex-start; }
+.consent input { margin-top: 3px; accent-color: var(--lime); }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+.dark-card { background: var(--dark); color: #fff; border-color: var(--dark); }
+.dark-card:hover { box-shadow: 0 16px 36px rgba(0, 0, 0, .25); }
+
+.msg { font-size: 14px; min-height: 1.4em; color: var(--lime); }
+.msg.error { color: #FFB38A; }
+
+/* ---- Entrance & scroll animations ----
+   Content is visible by default. Only when JS runs (html.js) do reveal
+   elements start hidden, and they animate in as they enter the viewport. */
+.js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: var(--delay, 0ms); }
+.js .reveal.is-visible { opacity: 1; transform: none; }
+
+.js .hero-in > * { opacity: 0; transform: translateY(16px); animation: heroIn .8s var(--ease) forwards; }
+.js .hero-in > *:nth-child(1) { animation-delay: .05s; }
+.js .hero-in > *:nth-child(2) { animation-delay: .15s; }
+.js .hero-in > *:nth-child(3) { animation-delay: .25s; }
+.js .hero-in > *:nth-child(4) { animation-delay: .35s; }
+@keyframes heroIn { to { opacity: 1; transform: none; } }
+
+.float { animation: float 6s ease-in-out infinite; }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+.spinner {
+  width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgba(19, 32, 25, .3);
+  border-top-color: var(--ink); display: inline-block; vertical-align: -2px; margin-right: 6px;
+  animation: spin .8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.check-pop { animation: pop .5s var(--ease); }
+@keyframes pop { 0% { transform: scale(.6); opacity: 0; } 70% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(1); } }
+
+@media (max-width: 860px) {
+  .grid3, .grid4, .split { grid-template-columns: minmax(0, 1fr); }
+  .section-title { font-size: 28px; }
+}
+@media (max-width: 480px) {
+  .wrap { padding: 0 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .js .reveal { opacity: 1; transform: none; }
+  .js .hero-in > * { opacity: 1; transform: none; }
+  .float { animation: none; }
+}

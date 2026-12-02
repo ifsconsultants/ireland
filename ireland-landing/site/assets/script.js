@@ -1,0 +1,108 @@
+(function () {
+  'use strict';
+
+  // ---- Configuration ----------------------------------------------------
+  // Paste the Web App URL from Google Apps Script here (see
+  // ../google-sheets/README.md). Until it is set, the form refuses to submit
+  // and tells the visitor to email IFS instead.
+  var FORM_ENDPOINT = '';
+  var THANK_YOU_URL = 'thank-you.html';
+
+  var html = document.documentElement;
+  html.classList.add('js');
+
+  // ---- Scroll reveal ----------------------------------------------------
+  var reveals = document.querySelectorAll('.reveal');
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!('IntersectionObserver' in window) || reduceMotion) {
+    reveals.forEach(function (el) { el.classList.add('is-visible'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(function (el) { io.observe(el); });
+  }
+
+  // ---- Enquiry form -----------------------------------------------------
+  var form = document.getElementById('ifs-form');
+  if (!form) return;
+
+  var msg = document.getElementById('ifs-msg');
+  var btn = document.getElementById('ifs-submit');
+  var btnLabel = btn.textContent;
+
+  function say(text, isError) {
+    msg.textContent = text;
+    msg.classList.toggle('error', !!isError);
+  }
+
+  function markInvalid(input, bad) {
+    input.classList.toggle('invalid', !!bad);
+    input.setAttribute('aria-invalid', bad ? 'true' : 'false');
+  }
+
+  ['name', 'email', 'phone'].forEach(function (key) {
+    form[key].addEventListener('input', function () { markInvalid(form[key], false); });
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    // Honeypot: real visitors never fill this in.
+    if (form.website && form.website.value) { window.location.href = THANK_YOU_URL; return; }
+
+    var name = form.name.value.trim();
+    var email = form.email.value.trim();
+    var phone = form.phone.value.trim();
+    var consent = form.consent.checked;
+
+    var ok = true;
+    markInvalid(form.name, !name); ok = ok && !!name;
+    markInvalid(form.email, !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)); ok = ok && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
+    markInvalid(form.phone, phone.replace(/\D/g, '').length < 7); ok = ok && phone.replace(/\D/g, '').length >= 7;
+
+    if (!ok) { say('Check the highlighted fields.', true); return; }
+    if (!consent) { say('Tick the consent box so we can contact you.', true); return; }
+    if (!FORM_ENDPOINT) { say('The enquiry form is not connected yet. Please email the IFS Ireland team directly.', true); return; }
+
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner" aria-hidden="true"></span>Sending';
+    say('', false);
+
+    var payload = {
+      name: name,
+      email: email,
+      phone: phone,
+      consent: true,
+      consentText: 'Contact by phone, email or WhatsApp about study plans',
+      source: 'ireland-landing',
+      page: window.location.pathname,
+      referrer: document.referrer || '',
+      submittedAt: new Date().toISOString()
+    };
+
+    // text/plain avoids a CORS preflight, which Apps Script cannot answer.
+    fetch(FORM_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    })
+      .then(function (res) { return res.json(); })
+      .then(function (data) {
+        if (!data || data.ok !== true) throw new Error((data && data.error) || 'rejected');
+        form.reset();
+        window.location.href = THANK_YOU_URL;
+      })
+      .catch(function () {
+        say('Something went wrong and your details were not sent. Please try again.', true);
+        btn.disabled = false;
+        btn.textContent = btnLabel;
+      });
+  });
+})();
