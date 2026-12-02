@@ -30,6 +30,32 @@
   }
 
   // ---- Enquiry form -----------------------------------------------------
+  // ---- Universities region filter ----------------------------------------
+  var filterButtons = document.querySelectorAll('.filter');
+  var cards = document.querySelectorAll('.dest[data-region]');
+  var emptyNote = document.getElementById('dir-empty');
+
+  filterButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var region = btn.getAttribute('data-filter');
+      var shown = 0;
+
+      filterButtons.forEach(function (b) {
+        var active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+
+      cards.forEach(function (card) {
+        var match = region === 'all' || card.getAttribute('data-region') === region;
+        card.hidden = !match;
+        if (match) shown++;
+      });
+
+      if (emptyNote) emptyNote.hidden = shown > 0;
+    });
+  });
+
   var form = document.getElementById('ifs-form');
   if (!form) return;
 
