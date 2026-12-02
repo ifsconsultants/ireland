@@ -133,6 +133,25 @@
 .footer { padding-top: 48px; padding-bottom: 24px; margin-top: 40px; }
 .footer > div { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 24px; align-items: center; }
 
+/* University destination cards (matches the approved destination layout) */
+.dest-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.dest { background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; text-align: left; transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
+.dest:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(19, 32, 25, .10); }
+.dest-head { position: relative; height: 160px; color: #fff; background: linear-gradient(135deg, #006B45 0%, #141E19 100%); }
+.dest-head img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.dest-head::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, .05) 20%, rgba(0, 0, 0, .65) 100%); }
+.dest-head > * { position: relative; z-index: 1; }
+.dest-badge { position: absolute !important; top: 14px; left: 16px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 8px; }
+.dest-badge::before { content: ""; width: 16px; height: 2px; background: var(--lime); }
+.dest-title { position: absolute !important; left: 16px; right: 16px; bottom: 30px; font-size: 17px; font-weight: 800; line-height: 1.2; text-wrap: balance; }
+.dest-sub { position: absolute !important; left: 16px; bottom: 12px; font-size: 12px; color: #E2E8E3; }
+.dest-body { padding: 16px 18px 0; flex: 1; }
+.dest-body .muted { font-size: 13px; }
+.dest-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; margin-top: 14px; border-top: 1px solid var(--line); font-size: 13px; font-weight: 700; color: var(--brand); }
+.dest-foot .round-link { width: 32px; height: 32px; font-size: 16px; }
+@media (max-width: 1000px) { .dest-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .dest-grid { grid-template-columns: minmax(0, 1fr); } }
+
 /* Responsive */
 @media (max-width: 900px) {
   .flight { display: none; }
