@@ -1,0 +1,70 @@
+<!-- Drop-in replacement for the #counselling block on the live IFS website.
+     Set FORM_ENDPOINT to your CRM or form-handler URL (HTTPS, owned by IFS).
+     Until it is set, the form shows an error and does not pretend to send. -->
+<section id="counselling" style="background:#141E19;color:#FFFFFF;border-radius:24px;padding:32px;max-width:520px;margin:0 auto;font-family:'Plus Jakarta Sans',sans-serif">
+  <h2 style="font-size:24px;font-weight:800;margin:0">Book a free initial session</h2>
+  <p style="font-size:14px;color:#D5DDD8;margin:10px 0 20px">Share your details and an advisor will contact you about your study plans.</p>
+
+  <form id="ifs-form" novalidate style="display:flex;flex-direction:column;gap:12px">
+    <label style="font-size:13px;font-weight:600">Full name
+      <input id="ifs-name" name="name" type="text" required autocomplete="name" style="display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:12px 14px;border-radius:12px;border:1px solid #57665E;background:#132019;color:#FFFFFF">
+    </label>
+    <label style="font-size:13px;font-weight:600">Email
+      <input id="ifs-email" name="email" type="email" required autocomplete="email" style="display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:12px 14px;border-radius:12px;border:1px solid #57665E;background:#132019;color:#FFFFFF">
+    </label>
+    <label style="font-size:13px;font-weight:600">Phone number
+      <input id="ifs-phone" name="phone" type="tel" required autocomplete="tel" placeholder="+91" style="display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:12px 14px;border-radius:12px;border:1px solid #57665E;background:#132019;color:#FFFFFF">
+    </label>
+    <label style="font-size:13px;color:#D5DDD8;display:flex;gap:10px;align-items:flex-start">
+      <input id="ifs-consent" name="consent" type="checkbox" required style="margin-top:3px">
+      <span>I agree that IFS Consultants may contact me by phone, email or WhatsApp about my study plans. I have read the <a href="/privacy" style="color:#A3F06E">privacy notice</a>.</span>
+    </label>
+    <button type="submit" id="ifs-submit" style="width:100%;padding:14px;border-radius:999px;border:0;background:#A3F06E;color:#132019;font-weight:700;font-size:15px;cursor:pointer">Book free Ireland session</button>
+    <p id="ifs-msg" role="status" aria-live="polite" style="font-size:14px;margin:4px 0 0;min-height:1.4em;color:#A3F06E"></p>
+  </form>
+</section>
+
+<script>
+(function () {
+  // Set this to the HTTPS endpoint IFS controls (CRM webhook or form handler).
+  var FORM_ENDPOINT = '';
+  var form = document.getElementById('ifs-form');
+  var msg = document.getElementById('ifs-msg');
+  var btn = document.getElementById('ifs-submit');
+  if (!form) return;
+
+  function say(text, isError) {
+    msg.textContent = text;
+    msg.style.color = isError ? '#FFB38A' : '#A3F06E';
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = form.name.value.trim();
+    var email = form.email.value.trim();
+    var phone = form.phone.value.trim();
+    if (!name || !email || !phone) { say('Please fill in name, email and phone number.', true); return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { say('Enter a valid email address.', true); return; }
+    if (!form.consent.checked) { say('Tick the consent box so we can contact you.', true); return; }
+    if (!FORM_ENDPOINT) { say('The enquiry form is not connected yet. Please email the IFS Ireland team directly.', true); return; }
+
+    btn.disabled = true;
+    say('Sending…', false);
+    fetch(FORM_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        name: name, email: email, phone: phone,
+        consent: true, consentText: 'Contact by phone, email or WhatsApp about study plans',
+        source: 'ireland-landing', submittedAt: new Date().toISOString()
+      })
+    }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      form.reset();
+      say('Thank you. An IFS advisor will contact you within 2 working days.', false);
+    }).catch(function () {
+      say('Something went wrong and your details were not sent. Please try again.', true);
+    }).finally(function () { btn.disabled = false; });
+  });
+})();
+</script>
