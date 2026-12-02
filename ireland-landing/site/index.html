@@ -7,155 +7,275 @@
   <meta name="description" content="Plan your Irish degree with IFS Consultants: university shortlisting, application support, scholarship guidance and student visa filing for Indian students.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/home.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
-  <header class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:20px;padding-bottom:20px;flex-wrap:wrap">
-    <a href="#top" style="display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;color:var(--ink);text-decoration:none">
-      <span style="display:inline-grid;grid-template-columns:1fr 1fr 1fr;width:24px;height:16px;border-radius:3px;overflow:hidden;border:1px solid #57665E" aria-hidden="true">
-        <span style="background:#006B45"></span><span style="background:#FFFFFF"></span><span style="background:#FF883E"></span>
-      </span>
-      IFS Consultants
-    </a>
-    <nav style="display:flex;gap:22px;font-size:14px;font-weight:600;flex-wrap:wrap" aria-label="Primary">
-      <a class="nav-link" href="#why-ireland">Why Ireland</a>
-      <a class="nav-link" href="#universities">Universities</a>
-      <a class="nav-link" href="#how-it-works">How it works</a>
-      <a class="nav-link" href="#faq">FAQ</a>
-    </nav>
-  </header>
+  <div class="sticky-nav">
+    <header class="pill">
+      <a href="#top" class="brand">
+        <span class="flag" aria-hidden="true"><i></i><i></i><i></i></span>
+        IFS Consultants
+      </a>
+      <nav class="pill-links" aria-label="Primary">
+        <a class="nav-link" href="#why-ireland">Why Ireland</a>
+        <a class="nav-link" href="#universities">Universities</a>
+        <a class="nav-link" href="#how-it-works">How it works</a>
+        <a class="nav-link" href="#faq">FAQ</a>
+      </nav>
+      <a href="#counselling" class="btn btn-sm">Free counselling</a>
+    </header>
+  </div>
 
   <main id="top">
 
     <!-- Hero -->
-    <section class="wrap hero-in" style="text-align:center;padding-top:56px;padding-bottom:40px">
-      <div class="eyebrow" style="display:inline-block;background:var(--mint);padding:6px 14px;border-radius:999px">Study in Ireland for Indian students</div>
-      <h1 style="font-size:52px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:20px auto 0;max-width:820px">Plan your Irish degree with an advisor who knows the process</h1>
-      <p class="muted" style="font-size:18px;max-width:640px;margin:20px auto 0">IFS Consultants helps Indian students shortlist Irish universities, prepare applications and statements of purpose, look at scholarship options, and file a student visa.</p>
-      <div style="display:flex;justify-content:center;gap:12px;margin-top:32px;flex-wrap:wrap">
-        <a href="#counselling" class="btn">Book a free initial session</a>
-        <a href="#how-it-works" class="btn btn-ghost">See how it works</a>
+    <section class="hero wrap">
+      <div class="hero-copy hero-in">
+        <div class="eyebrow chip"><span class="flag flag-sm" aria-hidden="true"><i></i><i></i><i></i></span> Study in Ireland for Indian students</div>
+        <h1>Your future is calling. Answer it in Ireland.</h1>
+        <p class="lead">Irish university education, a post-study work option, and personal guidance from IFS Consultants from your first enquiry to arrival in Dublin.</p>
+        <div class="cta-row">
+          <a href="#universities" class="btn">Explore Irish universities <span aria-hidden="true">↗</span></a>
+          <a href="#how-it-works" class="btn btn-ghost">See the 3-step process</a>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal">
+        <div class="hero-frame">
+          <img src="assets/img/student.webp" alt="Smiling student with a backpack on a university campus" width="519" height="1219" loading="eager">
+        </div>
+
+        <div class="float-card float-cities">
+          <span class="float-icon" aria-hidden="true">📍</span>
+          <div>
+            <p class="float-title">Study cities</p>
+            <p class="float-sub">Dublin · Galway · Cork · Limerick</p>
+          </div>
+        </div>
+
+        <div class="float-card float-trinity">
+          <img src="assets/img/trinity.jpg" alt="Trinity College Dublin campanile" loading="lazy">
+          <div class="float-row">
+            <div>
+              <p class="float-title">Trinity College Dublin</p>
+              <p class="float-sub">Dublin</p>
+            </div>
+            <a href="#universities" class="round-link" aria-label="Explore Trinity College Dublin">→</a>
+          </div>
+        </div>
+
+        <div class="float-card float-advice">
+          <span class="float-icon" aria-hidden="true">✓</span>
+          <div>
+            <p class="float-title">Free first session</p>
+            <p class="float-sub">Profile review and shortlist</p>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- Universities strip -->
-    <section class="wrap reveal" style="border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-top:24px;padding-bottom:24px">
-      <p class="muted" style="text-align:center;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px">Universities students apply to through IFS</p>
-      <div class="muted" style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px 32px;font-weight:700">
+    <section class="wrap strip reveal">
+      <p class="eyebrow muted centered">Universities students apply to through IFS</p>
+      <div class="strip-names">
         <span>Trinity College Dublin</span><span>University College Dublin</span><span>University of Galway</span><span>University College Cork</span><span>University of Limerick</span>
       </div>
     </section>
 
     <!-- Why Ireland -->
     <section id="why-ireland" class="wrap section">
-      <div class="eyebrow reveal">Why Ireland</div>
-      <h2 class="section-title reveal" style="--delay:60ms">Why students choose Ireland</h2>
-      <div class="grid3">
-        <article class="card reveal" style="--delay:0ms; display:flex;flex-direction:column;gap:12px">
-          <h3 style="font-size:18px;font-weight:700">Internationally recognised degrees</h3>
-          <p class="muted" style="font-size:14px">Irish universities are part of the European Higher Education Area, and many master's courses run for one year.</p>
-        </article>
-        <article class="card reveal" style="--delay:120ms; display:flex;flex-direction:column;gap:12px">
-          <h3 style="font-size:18px;font-weight:700">Post-study work permission</h3>
-          <p class="muted" style="font-size:14px">Eligible graduates can apply to stay and work after their course. Length and conditions depend on the course level and current immigration rules, which we check with you for your course.</p>
-        </article>
-        <article class="card reveal" style="--delay:240ms; display:flex;flex-direction:column;gap:12px">
-          <h3 style="font-size:18px;font-weight:700">Application and visa support</h3>
-          <p class="muted" style="font-size:14px">We review your statement of purpose, help you plan education loan paperwork, and prepare your student visa application and biometrics appointment.</p>
-        </article>
+      <div class="mint-panel reveal">
+        <span class="chip chip-white">+ Why Ireland</span>
+        <h2 class="section-title">Why students choose Ireland with IFS</h2>
+        <div class="grid3">
+          <article class="card reveal" style="--delay:0ms">
+            <span class="icon-tile" aria-hidden="true">🎓</span>
+            <h3>Recognised degrees</h3>
+            <p class="muted">Irish universities are part of the European Higher Education Area, and many master's courses run for one year.</p>
+          </article>
+          <article class="card reveal" style="--delay:120ms">
+            <span class="icon-tile" aria-hidden="true">🛂</span>
+            <h3>Post-study work permission</h3>
+            <p class="muted">Eligible graduates can apply to stay and work after their course. The length depends on course level and current immigration rules, which we check for your course.</p>
+          </article>
+          <article class="card reveal" style="--delay:240ms">
+            <span class="icon-tile" aria-hidden="true">📝</span>
+            <h3>Application and visa support</h3>
+            <p class="muted">We review your statement of purpose, plan education loan paperwork, and prepare your student visa and biometrics appointment.</p>
+          </article>
+        </div>
       </div>
     </section>
 
     <!-- How it works -->
     <section id="how-it-works" class="wrap section">
-      <div class="eyebrow reveal">Process</div>
-      <h2 class="section-title reveal" style="--delay:60ms">Three steps from profile to arrival</h2>
+      <div class="split-head reveal">
+        <div>
+          <span class="chip">+ Your Ireland journey</span>
+          <h2 class="section-title">From profile to Dublin in three steps</h2>
+        </div>
+        <span class="hand-note" aria-hidden="true">Guided by IFS!</span>
+      </div>
       <div class="grid3">
-        <div class="card reveal" style="--delay:0ms; display:flex;flex-direction:column;gap:10px">
+        <div class="card step reveal" style="--delay:0ms">
           <span class="step-num">1</span>
-          <h3 style="font-size:17px;font-weight:700">Profile and shortlist</h3>
-          <p class="muted" style="font-size:14px">We review your grades, budget and career goals, then shortlist courses that match them.</p>
+          <h3>Profile and shortlist</h3>
+          <p class="muted">We review your grades, budget and career goals, then shortlist courses that match them.</p>
         </div>
-        <div class="card reveal" style="--delay:120ms; display:flex;flex-direction:column;gap:10px">
+        <div class="card step reveal" style="--delay:120ms">
           <span class="step-num">2</span>
-          <h3 style="font-size:17px;font-weight:700">Applications and scholarships</h3>
-          <p class="muted" style="font-size:14px">We prepare your application and statement of purpose, and check scholarship options such as the Government of Ireland International Education Scholarships.</p>
+          <h3>Applications and scholarships</h3>
+          <p class="muted">We prepare your application and statement of purpose, and check scholarship options such as the Government of Ireland International Education Scholarships.</p>
         </div>
-        <div class="card reveal" style="--delay:240ms; display:flex;flex-direction:column;gap:10px">
+        <div class="card step reveal" style="--delay:240ms">
           <span class="step-num">3</span>
-          <h3 style="font-size:17px;font-weight:700">Visa and pre-departure</h3>
-          <p class="muted" style="font-size:14px">We guide your student visa filing, biometrics and pre-departure planning before you fly to Ireland.</p>
+          <h3>Visa and pre-departure</h3>
+          <p class="muted">We guide your student visa filing, biometrics and pre-departure planning before you fly to Ireland.</p>
         </div>
       </div>
     </section>
 
     <!-- Universities -->
     <section id="universities" class="wrap section">
-      <div class="eyebrow reveal">Universities and cities</div>
-      <h2 class="section-title reveal" style="--delay:60ms">Universities we advise students on</h2>
+      <div class="split-head reveal">
+        <div>
+          <span class="chip">+ Universities &amp; cities</span>
+          <h2 class="section-title">Universities we advise students on</h2>
+        </div>
+        <a href="#counselling" class="btn btn-ghost btn-sm">Get a university shortlist</a>
+      </div>
       <div class="grid4">
-        <div class="card reveal" style="--delay:0ms"><h3 style="font-size:17px;font-weight:700">Trinity College Dublin</h3><p class="muted" style="font-size:14px;margin-top:6px">Dublin</p></div>
-        <div class="card reveal" style="--delay:80ms"><h3 style="font-size:17px;font-weight:700">University College Dublin</h3><p class="muted" style="font-size:14px;margin-top:6px">Dublin</p></div>
-        <div class="card reveal" style="--delay:160ms"><h3 style="font-size:17px;font-weight:700">University of Galway</h3><p class="muted" style="font-size:14px;margin-top:6px">Galway</p></div>
-        <div class="card reveal" style="--delay:240ms"><h3 style="font-size:17px;font-weight:700">University College Cork</h3><p class="muted" style="font-size:14px;margin-top:6px">Cork</p></div>
+        <article class="uni-card reveal" style="--delay:0ms">
+          <img src="assets/img/trinity.jpg" alt="Trinity College Dublin campanile" loading="lazy">
+          <div class="uni-body">
+            <h3>Trinity College Dublin</h3>
+            <p class="muted">Dublin</p>
+          </div>
+        </article>
+        <article class="uni-card text-only reveal" style="--delay:90ms">
+          <div class="uni-body">
+            <span class="icon-tile" aria-hidden="true">🏛️</span>
+            <h3>University College Dublin</h3>
+            <p class="muted">Dublin</p>
+          </div>
+        </article>
+        <article class="uni-card text-only reveal" style="--delay:180ms">
+          <div class="uni-body">
+            <span class="icon-tile" aria-hidden="true">🏛️</span>
+            <h3>University of Galway</h3>
+            <p class="muted">Galway</p>
+          </div>
+        </article>
+        <article class="uni-card text-only reveal" style="--delay:270ms">
+          <div class="uni-body">
+            <span class="icon-tile" aria-hidden="true">🏛️</span>
+            <h3>University College Cork</h3>
+            <p class="muted">Cork</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="photo-strip reveal">
+        <img src="assets/img/campus-quad.jpg" alt="Gothic stone university quadrangle with lawns" loading="lazy">
+        <img src="assets/img/campus-ivy.jpg" alt="Ivy-covered stone university building with towers" loading="lazy">
+        <img src="assets/img/campus-lake.jpg" alt="University campus lake with fountains and autumn trees" loading="lazy">
       </div>
     </section>
 
-    <!-- Intake timing -->
+    <!-- Plan ahead -->
     <section class="wrap section reveal">
-      <div class="card" style="background:var(--mint);padding:32px">
-        <div class="eyebrow">Plan ahead</div>
-        <h2 style="font-size:26px;font-weight:800;margin-top:8px">Application deadlines come early</h2>
-        <p class="muted" style="font-size:15px;max-width:720px;margin-top:12px">Irish universities run most intakes in September. Application windows and scholarship deadlines vary by course and year, so the earlier you start, the more options you keep. Book a session to get a timeline for your course.</p>
+      <div class="mint-panel">
+        <span class="chip chip-white">+ Plan ahead</span>
+        <h2 class="section-title">Application deadlines come early</h2>
+        <div class="grid3">
+          <div class="card" style="--delay:0ms">
+            <span class="eyebrow">September intakes</span>
+            <h3>Most courses start in September</h3>
+            <p class="muted">Irish universities run most intakes in September, and applications usually open many months before.</p>
+          </div>
+          <div class="card" style="--delay:120ms">
+            <span class="eyebrow">Scholarships</span>
+            <h3>Deadlines vary</h3>
+            <p class="muted">Government and university scholarship deadlines and amounts vary by course and year, so we check them against your profile.</p>
+          </div>
+          <div class="card" style="--delay:240ms">
+            <span class="eyebrow">Next step</span>
+            <h3>Start with a timeline</h3>
+            <p class="muted">Book a session and we will give you a timeline for your course and intake.</p>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- FAQ + Counselling -->
     <section id="faq" class="wrap section split">
-      <div style="display:flex;flex-direction:column;gap:12px">
-        <div class="eyebrow reveal">Questions</div>
-        <h2 class="section-title reveal" style="margin-bottom:8px">Frequently asked</h2>
-        <details class="card reveal" open><summary>Does IFS Consultants charge for the initial session?</summary><p class="answer muted" style="font-size:14px;margin-top:10px">The initial profile session is free. [CONFIRM FEE POLICY FOR LATER SERVICES]</p></details>
-        <details class="card reveal"><summary>How long is the post-study work permission?</summary><p class="answer muted" style="font-size:14px;margin-top:10px">It depends on your course level and current immigration rules. We confirm the period for your course during counselling.</p></details>
-        <details class="card reveal"><summary>What scholarships can I apply for?</summary><p class="answer muted" style="font-size:14px;margin-top:10px">Options include Government of Ireland International Education Scholarships and university scholarships. Eligibility, amounts and deadlines vary, so we check each one against your profile.</p></details>
+      <div class="faq">
+        <span class="chip">+ Questions</span>
+        <h2 class="section-title">Frequently asked</h2>
+        <details class="card reveal" open>
+          <summary>Does IFS Consultants charge for the initial session?</summary>
+          <p class="answer muted">The initial profile session is free. [CONFIRM FEE POLICY FOR LATER SERVICES]</p>
+        </details>
+        <details class="card reveal">
+          <summary>How long is the post-study work permission?</summary>
+          <p class="answer muted">It depends on your course level and current immigration rules. We confirm the period for your course during counselling.</p>
+        </details>
+        <details class="card reveal">
+          <summary>What scholarships can I apply for?</summary>
+          <p class="answer muted">Options include Government of Ireland International Education Scholarships and university scholarships. Eligibility, amounts and deadlines vary, so we check each one against your profile.</p>
+        </details>
       </div>
 
-      <div id="counselling" class="card dark-card reveal" style="padding:32px">
-        <h2 style="font-size:24px;font-weight:800">Book a free initial session</h2>
-        <p style="font-size:14px;color:#D5DDD8;margin:10px 0 20px">Share your details and an advisor will contact you about your study plans.</p>
+      <div id="counselling" class="card dark-card reveal">
+        <span class="hand-note" aria-hidden="true">Your Irish journey starts here!</span>
+        <h2>Book a free initial session</h2>
+        <p class="muted-light">Share your details and an advisor will contact you about your study plans.</p>
 
-        <form id="ifs-form" novalidate style="display:flex;flex-direction:column;gap:12px">
+        <form id="ifs-form" novalidate class="form">
           <!-- Honeypot: hidden from people, filled only by bots -->
           <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 
           <label class="field">Full name
-            <input type="text" name="name" required autocomplete="name">
+            <input type="text" name="name" required autocomplete="name" placeholder="e.g. Aarav Kulkarni">
           </label>
           <label class="field">Email
-            <input type="email" name="email" required autocomplete="email">
+            <input type="email" name="email" required autocomplete="email" placeholder="you@example.com">
           </label>
           <label class="field">Phone number
             <input type="tel" name="phone" required autocomplete="tel" placeholder="+91">
           </label>
           <label class="consent">
             <input type="checkbox" name="consent" required>
-            <span>I agree that IFS Consultants may contact me by phone, email or WhatsApp about my study plans. I have read the <a href="privacy.html" style="color:var(--lime)">privacy notice</a>.</span>
+            <span>I agree that IFS Consultants may contact me by phone, email or WhatsApp about my study plans. I have read the <a href="privacy.html">privacy notice</a>.</span>
           </label>
 
-          <button type="submit" id="ifs-submit" class="btn" style="width:100%;justify-content:center;padding:14px;font-size:15px;margin-top:4px">Book free Ireland session</button>
+          <button type="submit" id="ifs-submit" class="btn btn-block">Book free Ireland session</button>
           <p id="ifs-msg" class="msg" role="status" aria-live="polite"></p>
         </form>
       </div>
     </section>
 
+    <!-- Final CTA -->
+    <section class="wrap section reveal">
+      <div class="cta-band">
+        <div>
+          <span class="chip chip-orange">Start the conversation</span>
+          <h2>Ready to plan your Irish degree?</h2>
+          <p>Register for a free profile review, shortlist and visa guidance from IFS Consultants.</p>
+        </div>
+        <a href="#counselling" class="btn">Register with IFS <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
   </main>
 
-  <footer class="wrap" style="padding-top:48px;margin-top:56px;padding-bottom:24px">
-    <div style="font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:24px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
-      <span style="font-weight:700;color:var(--ink)">IFS Consultants · Study in Ireland advisory</span>
+  <footer class="wrap footer">
+    <div>
+      <span class="brand-sm"><span class="flag flag-sm" aria-hidden="true"><i></i><i></i><i></i></span> IFS Consultants · Study in Ireland advisory</span>
       <span>© 2026 IFS Consultants. [CONFIRM OFFICE LOCATIONS]</span>
     </div>
   </footer>
