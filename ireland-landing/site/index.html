@@ -300,34 +300,82 @@
         </details>
       </div>
 
-      <div id="counselling" class="card dark-card reveal">
-        <span class="hand-note" aria-hidden="true">Your Irish journey starts here!</span>
-        <h2>Book a free initial session</h2>
-        <p class="muted-light">Share your details and an advisor will contact you about your study plans.</p>
-
+      <div id="counselling" class="card study-plan-card reveal">
+        <h2>Get your free Ireland study plan</h2>
+        <p class="study-plan-intro">Share your details and an IFS counsellor will contact you about your study plans.</p>
         <div id="ifs-form-slot"></div>
-        <form id="ifs-form" novalidate class="form">
-          <!-- Honeypot: hidden from people, filled only by bots -->
+        <form id="ifs-form" novalidate class="form study-plan-form">
           <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-
+          <label class="field">How can we help?
+            <select name="help">
+              <option>Get a free Ireland study plan</option>
+              <option>Shortlist universities and courses</option>
+              <option>Explore scholarship options</option>
+              <option>Get application or visa guidance</option>
+            </select>
+          </label>
           <label id="university-field" class="field" hidden>University
             <input type="text" name="university" readonly>
           </label>
-          <label class="field">Full name
-            <input type="text" name="name" required autocomplete="name" placeholder="e.g. Aarav Kulkarni">
+          <label class="field">Full name <span class="required-mark" aria-hidden="true">*</span>
+            <input type="text" name="name" required autocomplete="name">
           </label>
-          <label class="field">Email
-            <input type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+          <label class="field">Email <span class="required-mark" aria-hidden="true">*</span>
+            <input type="email" name="email" required autocomplete="email">
           </label>
-          <label class="field">Phone number
-            <input type="tel" name="phone" required autocomplete="tel" placeholder="+91">
+          <div>
+            <label class="field" for="study-phone">Phone / WhatsApp number <span class="required-mark" aria-hidden="true">*</span></label>
+            <div class="study-plan-phone">
+              <select name="dialCode" aria-label="Phone country code" autocomplete="tel-country-code">
+                <option value="+91">+91 IN</option>
+                <option value="+353">+353 IE</option>
+                <option value="+44">+44 UK</option>
+                <option value="+971">+971 UAE</option>
+                <option value="+1">+1 US/CA</option>
+                <option value="">Other</option>
+              </select>
+              <input id="study-phone" type="tel" name="phone" required autocomplete="tel-national" placeholder="Mobile number">
+            </div>
+          </div>
+          <div class="study-plan-row">
+            <label class="field">Country of residence
+              <input type="text" name="residence" autocomplete="country-name" value="India">
+            </label>
+            <label class="field">Preferred Ireland intake
+              <select name="intake">
+                <option>September 2027</option><option>January 2027</option><option>January 2028</option><option>Not sure yet</option>
+              </select>
+            </label>
+          </div>
+          <div class="study-plan-row">
+            <label class="field">Highest qualification completed
+              <select name="qualification">
+                <option value="">Select</option><option>Class 12</option><option>Diploma</option><option>Bachelor’s degree</option><option>Master’s degree</option><option>Doctorate</option><option>Other</option>
+              </select>
+            </label>
+            <label class="field">Year completed
+              <input type="text" name="completionYear" inputmode="numeric" maxlength="4" placeholder="e.g. 2026">
+            </label>
+          </div>
+          <label class="field">Preferred course or subject area
+            <input type="text" name="course" placeholder="e.g. MSc Data Science, MBA, Nursing">
+          </label>
+          <label class="field">Preferred contact method
+            <select name="contactMethod"><option>WhatsApp</option><option>Phone</option><option>Email</option></select>
+          </label>
+          <label class="field">Best time to contact you
+            <select name="contactTime"><option>Any time</option><option>Morning (IST)</option><option>Afternoon (IST)</option><option>Evening (IST)</option></select>
           </label>
           <label class="consent">
             <input type="checkbox" name="consent" required>
-            <span>I agree that IFS Consultants may contact me by phone, email or WhatsApp about my study plans. I have read the <a href="privacy.html">privacy notice</a>.</span>
+            <span>I agree to IFS Consultants contacting me about my enquiry and processing my details as described in the <a href="privacy.html">privacy notice</a>. <span class="required-mark" aria-hidden="true">*</span></span>
           </label>
-
-          <button type="submit" id="ifs-submit" class="btn btn-block">Book free Ireland session</button>
+          <label class="consent">
+            <input type="checkbox" name="updates">
+            <span>Send me occasional updates on Ireland scholarships, intakes and events (optional).</span>
+          </label>
+          <button type="submit" id="ifs-submit" class="btn btn-block">Get My Free Counselling</button>
+          <p class="study-plan-note">Initial counselling is free. You can withdraw your consent at any time.</p>
           <p id="ifs-msg" class="msg" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -354,7 +402,7 @@
     </div>
   </footer>
 
-  <dialog id="university-enquiry" class="dark-card university-enquiry" aria-labelledby="university-enquiry-title">
+  <dialog id="university-enquiry" class="study-plan-card university-enquiry" aria-labelledby="university-enquiry-title">
     <div class="university-enquiry-heading">
       <h2 id="university-enquiry-title">Ask about this university</h2>
       <button type="button" class="round-link" aria-label="Close enquiry form">×</button>
