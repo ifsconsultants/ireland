@@ -106,7 +106,7 @@
     input.setAttribute('aria-invalid', bad ? 'true' : 'false');
   }
 
-  ['name', 'email', 'phone'].forEach(function (key) {
+  ['name', 'email', 'phone', 'completionYear'].forEach(function (key) {
     form[key].addEventListener('input', function () { markInvalid(form[key], false); });
   });
 
@@ -118,13 +118,19 @@
 
     var name = form.name.value.trim();
     var email = form.email.value.trim();
-    var phone = form.phone.value.trim();
+    var number = form.phone.value.trim();
+    var phone = number.startsWith('+') ? number : [form.dialCode.value, number].filter(Boolean).join(' ');
     var consent = form.consent.checked;
 
     var ok = true;
     markInvalid(form.name, !name); ok = ok && !!name;
     markInvalid(form.email, !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)); ok = ok && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
-    markInvalid(form.phone, phone.replace(/\D/g, '').length < 7); ok = ok && phone.replace(/\D/g, '').length >= 7;
+    var validPhone = number.replace(/\D/g, '').length >= 7 && (form.dialCode.value || number.startsWith('+'));
+    var year = form.completionYear.value.trim();
+    var validYear = !year || /^\d{4}$/.test(year);
+    markInvalid(form.phone, !validPhone);
+    markInvalid(form.completionYear, !validYear);
+    ok = ok && validPhone && validYear;
 
     if (!ok) { say('Check the highlighted fields.', true); return; }
     if (!consent) { say('Tick the consent box so we can contact you.', true); return; }
@@ -139,8 +145,17 @@
       email: email,
       phone: phone,
       university: university.value,
+      help: form.help.value,
+      residence: form.residence.value.trim(),
+      intake: form.intake.value,
+      qualification: form.qualification.value,
+      completionYear: year,
+      course: form.course.value.trim(),
+      contactMethod: form.contactMethod.value,
+      contactTime: form.contactTime.value,
+      updates: form.updates.checked,
       consent: true,
-      consentText: 'Contact by phone, email or WhatsApp about study plans',
+      consentText: 'Contact about this enquiry and process submitted details as described in the privacy notice',
       source: 'ireland-landing',
       page: window.location.pathname,
       referrer: document.referrer || '',

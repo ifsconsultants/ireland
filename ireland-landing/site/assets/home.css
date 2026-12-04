@@ -215,3 +215,24 @@
 @media (max-width: 480px) {
   .mint-panel, .dark-card, .cta-band { padding: 24px; }
 }
+
+/* Study plan enquiry form */
+.study-plan-card { background: #fff; border: 1px solid #e2e7ea; border-radius: 18px; color: #143d63; padding: clamp(18px, 3vw, 32px); box-shadow: 0 14px 36px rgba(20, 61, 99, .12); }
+.study-plan-card h2 { margin: 0; color: #102b49; font-family: Georgia, serif; font-size: clamp(23px, 2.5vw, 30px); line-height: 1.15; }
+.study-plan-intro { margin: 6px 0 16px; color: #455563; font-size: 14px; }
+.study-plan-form { gap: 12px; margin-top: 12px; }
+.study-plan-row, .study-plan-phone { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.study-plan-phone { grid-template-columns: minmax(88px, 1fr) minmax(0, 2.5fr); }
+.study-plan-row .field { display: flex; flex-direction: column; justify-content: space-between; }
+.study-plan-form :is(.field input, select, .study-plan-phone input) { display: block; width: 100%; min-width: 0; min-height: 42px; margin-top: 4px; padding: 8px 9px; border: 1px solid #8996a2; border-radius: 8px; background: #fff; color: #102b49; font: inherit; font-size: 14px; }
+.study-plan-form :is(input, select):focus-visible { outline: 2px solid #143d63; outline-offset: 2px; }
+.study-plan-form input.invalid { border-color: #a72424; }
+.study-plan-form .required-mark, .study-plan-form .msg.error { color: #a72424; }
+.study-plan-form .consent { color: #455563; font-size: 12px; }
+.study-plan-form .consent a { color: #143d63; text-decoration: underline; }
+.study-plan-form .consent input { accent-color: #143d63; }
+.study-plan-form .btn { background: #f8c21c; color: #102b49; }
+.study-plan-form .btn:hover { background: #edb80f; }
+.study-plan-note { margin: 0; text-align: center; color: #455563; font-size: 12px; }
+.study-plan-form .msg:empty { display: none; }
+@media (max-width: 360px) { .study-plan-row { grid-template-columns: minmax(0, 1fr); } }
