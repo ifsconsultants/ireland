@@ -1,6 +1,4 @@
-/* Home page layout: matches the approved design (pill nav, centred hero with
-   floating cards and paper-plane paths, tricolour accents, mint panels).
-   Shared tokens and components live in styles.css. */
+/* Home page layout. Shared tokens and components live in styles.css. */
 
 .muted-light { color: #D5DDD8; font-size: 14px; margin: 10px 0 20px; }
 .centered { text-align: center; margin-bottom: 14px; }
@@ -30,50 +28,58 @@
 .pill-links .nav-link::after { background: var(--lime); }
 @media (max-width: 760px) { .pill-links { display: none; } }
 
-/* Hero: centred, as in the approved design */
-.hero { position: relative; overflow: hidden; padding-top: 48px; padding-bottom: 24px; text-align: center; }
-.hero-center { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; }
-.hero h1 { font-size: 56px; font-weight: 800; letter-spacing: -.02em; line-height: 1.05; max-width: 760px; margin-top: 20px; }
-.lead { font-size: 18px; color: var(--muted); max-width: 600px; margin: 20px auto 0; }
-.cta-row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 32px; }
-.trust { font-size: 14px; color: var(--muted); margin-top: 20px; }
+/* Scholarship campaign hero */
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: clamp(600px, 57vw, 810px);
+  margin-top: 16px;
+  padding: 28px 0 36px;
+  background: #fafaf7;
+  overflow: hidden;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(180deg, #fafaf7 0%, rgba(250, 250, 247, .85) 12%, transparent 32%),
+    url("img/ireland-scholarship-hero.webp") center top / cover no-repeat;
+}
+.hero-copy { text-align: center; }
+.hero-kicker { display: inline-flex; align-items: center; gap: 10px; margin: 0; padding: 9px 22px; border-radius: 999px; background: #06583e; color: #fff; font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.hero h1 { margin: 12px 0 8px; color: #b94c0e; font-family: Impact, "Arial Narrow", "Plus Jakarta Sans", sans-serif; font-size: clamp(42px, 5.9vw, 88px); font-weight: 900; line-height: 1; letter-spacing: -.02em; text-transform: uppercase; text-wrap: balance; }
+.hero-lead { margin: 0; font-size: clamp(16px, 2vw, 23px); font-weight: 700; }
+.hero-lead strong { color: #06583e; }
+.hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 18px; }
+.hero-actions .btn-ghost { background: #fff; }
+.hero-benefits { width: 100%; display: flex; align-items: end; justify-content: space-between; gap: 16px; }
+.hero-benefit { width: min(27%, 275px); padding: clamp(14px, 2vw, 22px); border-radius: 18px; box-shadow: 0 14px 32px rgba(19, 32, 25, .14); }
+.hero-benefit h2 { margin: 0 0 8px; font-size: 16px; line-height: 1.2; }
+.hero-benefit p, .hero-benefit ul { margin: 0; font-size: 14px; }
+.hero-benefit-merit { color: #fff; background: #064c39; }
+.hero-benefit-guidance { color: var(--ink); background: #fff; }
+.hero-benefit-guidance h2 { color: #06583e; }
+.hero-benefit-guidance ul { padding-left: 18px; }
+.hero-benefit-guidance li::marker { color: #06583e; }
+@media (max-width: 700px) {
+  .hero { min-height: 0; padding: 22px 0 20px; }
+  .hero::before { inset: 0 0 auto; height: calc(100% - 135px); background-position: center top, center bottom; background-size: 100% 100%, auto 77%; background-repeat: no-repeat; }
+  .hero-benefits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; padding-top: clamp(240px, 54vw, 360px); }
+  .hero-benefit { width: auto; }
+}
+@media (max-width: 380px) {
+  .hero-benefits { grid-template-columns: minmax(0, 1fr); }
+  .hero::before { height: calc(100% - 235px); }
+}
+
 .chip { display: inline-flex; align-items: center; gap: 8px; background: var(--mint); color: var(--brand); padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 .chip-white { background: #fff; }
 .chip-orange { background: var(--orange); color: var(--ink); }
 
-/* Hero entrance: a gentle staggered fade-up, shown without JS */
-.js .hero-in { opacity: 0; transform: translateY(16px); animation: heroIn .8s var(--ease) forwards; }
-.js .hero-in:nth-child(1) { animation-delay: .05s; }
-.js .hero-in:nth-child(2) { animation-delay: .15s; }
-.js .hero-in:nth-child(3) { animation-delay: .25s; }
-.js .hero-in:nth-child(4) { animation-delay: .35s; }
-.js .hero-in:nth-child(5) { animation-delay: .45s; }
-@keyframes heroIn { to { opacity: 1; transform: none; } }
-
-/* Decorative paper-plane flight paths */
-.flight { position: absolute; color: var(--brand); opacity: .2; pointer-events: none; }
-.flight-left { top: 60px; left: -40px; width: 280px; height: 220px; }
-.flight-right { top: 120px; right: -20px; width: 320px; height: 240px; }
-.flight-right { color: var(--orange); opacity: .3; }
-
-/* Image stage with floating cards */
-.hero-stage { position: relative; width: 100%; max-width: 520px; margin-top: 56px; }
-.hero-frame { background: var(--mint); border-radius: 24px; padding: 18px; border: 1px solid var(--line); }
-.hero-frame img { width: 100%; height: 420px; object-fit: cover; object-position: top; border-radius: 16px; }
-
-.float-card {
-  position: absolute; background: #fff; border: 1px solid var(--line); border-radius: 16px;
-  box-shadow: 0 14px 32px rgba(19, 32, 25, .12); padding: 12px 14px;
-  display: flex; align-items: center; gap: 12px; text-align: left; animation: float 6s ease-in-out infinite;
-}
-.float-title { font-size: 13px; font-weight: 700; color: var(--ink); line-height: 1.3; }
-.float-sub { font-size: 12px; color: var(--muted); line-height: 1.4; }
-.float-icon { width: 32px; height: 32px; border-radius: 10px; background: var(--mint); display: flex; align-items: center; justify-content: center; color: var(--brand); flex-shrink: 0; }
-.float-cities { top: 36px; left: -36px; width: 220px; }
-.float-advice { bottom: 48px; left: -28px; width: 230px; animation-delay: -2s; }
-.float-trinity { top: 96px; right: -36px; width: 210px; flex-direction: column; align-items: stretch; gap: 10px; padding: 10px; animation-delay: -4s; }
-.float-trinity img { width: 100%; height: 92px; object-fit: cover; border-radius: 12px; }
-.float-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 4px 4px; }
 .round-link { width: 32px; height: 32px; border-radius: 999px; background: var(--mint); color: var(--brand); display: flex; align-items: center; justify-content: center; text-decoration: none; font-weight: 700; flex-shrink: 0; transition: background-color .25s var(--ease), color .25s var(--ease); }
 .round-link:hover { background: var(--lime); color: var(--ink); }
 
@@ -203,21 +209,9 @@
 
 /* Responsive */
 @media (max-width: 900px) {
-  .flight { display: none; }
-  .hero h1 { font-size: 44px; }
-  .float-cities { left: -8px; }
-  .float-advice { left: -8px; }
-  .float-trinity { right: -8px; }
   .photo-strip { grid-template-columns: minmax(0, 1fr); }
   .photo-strip img { height: 200px; }
 }
 @media (max-width: 480px) {
-  .hero h1 { font-size: 34px; }
-  .hero-frame img { height: 340px; }
-  .float-card { padding: 8px 10px; gap: 8px; }
-  .float-cities, .float-advice { width: 170px; }
-  .float-trinity { width: 160px; }
-  .float-trinity img { height: 64px; }
-  .float-icon { width: 26px; height: 26px; }
   .mint-panel, .dark-card, .cta-band { padding: 24px; }
 }
