@@ -35,7 +35,7 @@ function doPost(e) {
       clean_(data.referrer),
       clean_(data.submittedAt),
       'New',
-      ''
+      clean_(data.university) ? 'University: ' + clean_(data.university) : ''
     ]);
     return json_({ ok: true });
   } catch (err) {

@@ -163,8 +163,15 @@
 .dest-sub { position: absolute !important; left: 16px; bottom: 12px; font-size: 12px; color: #E2E8E3; }
 .dest-body { padding: 16px 18px 0; flex: 1; }
 .dest-body .muted { font-size: 13px; }
-.dest-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; margin-top: 14px; border-top: 1px solid var(--line); font-size: 13px; font-weight: 700; color: var(--brand); }
+.dest-foot { text-decoration: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; margin-top: 14px; border-top: 1px solid var(--line); font-size: 13px; font-weight: 700; color: var(--brand); }
 .dest-foot .round-link { width: 32px; height: 32px; font-size: 16px; }
+.dest-foot:hover .round-link, .dest-foot:focus-visible .round-link { background: var(--lime); color: var(--ink); }
+.dest-foot:focus-visible { outline: 2px solid var(--brand); outline-offset: -4px; }
+.university-enquiry { position: fixed; inset: 0; margin: auto; width: min(480px, calc(100% - 32px)); max-height: calc(100% - 32px); overflow: auto; }
+.university-enquiry::backdrop { background: rgba(15, 25, 20, .65); }
+.university-enquiry-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.university-enquiry-heading .round-link { border: 0; cursor: pointer; font-size: 22px; }
+.field[hidden] { display: none; }
 @media (max-width: 1000px) { .dest-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .dest-grid { grid-template-columns: minmax(0, 1fr); } }
 

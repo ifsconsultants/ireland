@@ -63,6 +63,39 @@
   var btn = document.getElementById('ifs-submit');
   var btnLabel = btn.textContent;
 
+  var enquiry = document.getElementById('university-enquiry');
+  var formSlot = document.getElementById('ifs-form-slot');
+  var universityField = document.getElementById('university-field');
+  var university = form.elements.namedItem('university');
+  var opener;
+
+  if (enquiry && typeof enquiry.showModal === 'function') {
+    cards.forEach(function (card) {
+      var link = card.querySelector('.dest-foot');
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.addEventListener('click', function (event) {
+        event.preventDefault();
+        opener = link;
+        university.value = card.querySelector('.dest-title').textContent.trim();
+        universityField.hidden = false;
+        enquiry.appendChild(form);
+        enquiry.showModal();
+        form.elements.namedItem('name').focus();
+      });
+    });
+
+    enquiry.querySelector('button').addEventListener('click', function () {
+      enquiry.close();
+    });
+
+    enquiry.addEventListener('close', function () {
+      formSlot.after(form);
+      university.value = '';
+      universityField.hidden = true;
+      opener.focus();
+    });
+  }
+
   function say(text, isError) {
     msg.textContent = text;
     msg.classList.toggle('error', !!isError);
@@ -105,6 +138,7 @@
       name: name,
       email: email,
       phone: phone,
+      university: university.value,
       consent: true,
       consentText: 'Contact by phone, email or WhatsApp about study plans',
       source: 'ireland-landing',
