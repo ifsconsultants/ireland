@@ -155,8 +155,8 @@
 .dest:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(19, 32, 25, .10); }
 .dest-head { position: relative; height: 160px; color: #fff; background: linear-gradient(135deg, #006B45 0%, #141E19 100%); }
 .dest-head img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.dest-head::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, .05) 20%, rgba(0, 0, 0, .65) 100%); }
-.dest-head > * { position: relative; z-index: 1; }
+.dest-head::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, .50) 0%, rgba(0, 0, 0, .12) 35%, rgba(0, 0, 0, .78) 100%); }
+.dest-head > :not(img) { position: relative; z-index: 1; }
 .dest-badge { position: absolute !important; top: 14px; left: 16px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 8px; }
 .dest-badge::before { content: ""; width: 16px; height: 2px; background: var(--lime); }
 .dest-title { position: absolute !important; left: 16px; right: 16px; bottom: 30px; font-size: 17px; font-weight: 800; line-height: 1.2; text-wrap: balance; }
