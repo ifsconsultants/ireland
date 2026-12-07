@@ -133,6 +133,29 @@
 .footer { padding-top: 48px; padding-bottom: 24px; margin-top: 40px; }
 .footer > div { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 24px; align-items: center; }
 
+/* Iconic style: light-green circle behind a green line icon */
+.icon-circle, .rank-icon {
+  position: relative; width: 72px; height: 72px; border-radius: 999px; flex-shrink: 0;
+  background: #DDEFD0; color: #5DB84A; display: inline-flex; align-items: center; justify-content: center;
+}
+.icon-circle { margin-bottom: 4px; }
+.icon-circle svg, .rank-icon svg {
+  width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* Research strength block (Why Ireland) */
+.research { margin-top: 56px; padding-top: 40px; border-top: 1px solid #CFE6BE; }
+.research-title { font-size: 22px; font-weight: 700; color: #3F8A2B; }
+.research-intro { font-size: 15px; color: var(--ink); max-width: 760px; margin-top: 10px; }
+.research-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 40px; margin-top: 32px; }
+.rank-item { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.rank-num { font-size: 46px; font-weight: 800; line-height: 1; color: #3F8A2B; letter-spacing: -.02em; }
+.rank-num sup { font-size: 22px; vertical-align: top; position: relative; top: 4px; margin-left: 2px; }
+.rank-label { font-size: 16px; font-weight: 600; color: #3F8A2B; margin-top: 6px; }
+.research-source { font-size: 12px; margin-top: 28px; }
+@media (max-width: 860px) { .research-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .research-grid { grid-template-columns: minmax(0, 1fr); } .rank-num { font-size: 40px; } }
+
 /* Directory header and region filters */
 .dir-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 28px; }
 .dir-head .section-title { margin-bottom: 8px; }
