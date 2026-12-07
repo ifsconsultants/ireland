@@ -15,7 +15,7 @@
 /* Sticky pill navigation */
 .sticky-nav { position: sticky; top: 16px; z-index: 40; padding: 0 16px; }
 .pill {
-  max-width: 1000px; margin: 0 auto; height: 64px; padding: 0 12px 0 24px;
+  max-width: none; margin: 0 auto; height: 64px; padding: 0 12px 0 24px;
   background: var(--dark); color: #fff; border-radius: 999px;
   display: flex; align-items: center; justify-content: space-between; gap: 24px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, .15);
