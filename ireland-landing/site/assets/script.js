@@ -63,6 +63,39 @@
   var btn = document.getElementById('ifs-submit');
   var btnLabel = btn.textContent;
 
+  var enquiry = document.getElementById('university-enquiry');
+  var formSlot = document.getElementById('ifs-form-slot');
+  var universityField = document.getElementById('university-field');
+  var university = form.elements.namedItem('university');
+  var opener;
+
+  if (enquiry && typeof enquiry.showModal === 'function') {
+    cards.forEach(function (card) {
+      var link = card.querySelector('.dest-foot');
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.addEventListener('click', function (event) {
+        event.preventDefault();
+        opener = link;
+        university.value = card.querySelector('.dest-title').textContent.trim();
+        universityField.hidden = false;
+        enquiry.appendChild(form);
+        enquiry.showModal();
+        form.elements.namedItem('name').focus();
+      });
+    });
+
+    enquiry.querySelector('button').addEventListener('click', function () {
+      enquiry.close();
+    });
+
+    enquiry.addEventListener('close', function () {
+      formSlot.after(form);
+      university.value = '';
+      universityField.hidden = true;
+      opener.focus();
+    });
+  }
+
   function say(text, isError) {
     msg.textContent = text;
     msg.classList.toggle('error', !!isError);
@@ -73,7 +106,7 @@
     input.setAttribute('aria-invalid', bad ? 'true' : 'false');
   }
 
-  ['name', 'email', 'phone'].forEach(function (key) {
+  ['name', 'email', 'phone', 'completionYear'].forEach(function (key) {
     form[key].addEventListener('input', function () { markInvalid(form[key], false); });
   });
 
@@ -85,13 +118,19 @@
 
     var name = form.name.value.trim();
     var email = form.email.value.trim();
-    var phone = form.phone.value.trim();
+    var number = form.phone.value.trim();
+    var phone = number.startsWith('+') ? number : [form.dialCode.value, number].filter(Boolean).join(' ');
     var consent = form.consent.checked;
 
     var ok = true;
     markInvalid(form.name, !name); ok = ok && !!name;
     markInvalid(form.email, !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)); ok = ok && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
-    markInvalid(form.phone, phone.replace(/\D/g, '').length < 7); ok = ok && phone.replace(/\D/g, '').length >= 7;
+    var validPhone = number.replace(/\D/g, '').length >= 7 && (form.dialCode.value || number.startsWith('+'));
+    var year = form.completionYear.value.trim();
+    var validYear = !year || /^\d{4}$/.test(year);
+    markInvalid(form.phone, !validPhone);
+    markInvalid(form.completionYear, !validYear);
+    ok = ok && validPhone && validYear;
 
     if (!ok) { say('Check the highlighted fields.', true); return; }
     if (!consent) { say('Tick the consent box so we can contact you.', true); return; }
@@ -105,8 +144,18 @@
       name: name,
       email: email,
       phone: phone,
+      university: university.value,
+      help: form.help.value,
+      residence: form.residence.value.trim(),
+      intake: form.intake.value,
+      qualification: form.qualification.value,
+      completionYear: year,
+      course: form.course.value.trim(),
+      contactMethod: form.contactMethod.value,
+      contactTime: form.contactTime.value,
+      updates: form.updates.checked,
       consent: true,
-      consentText: 'Contact by phone, email or WhatsApp about study plans',
+      consentText: 'Contact about this enquiry and process submitted details as described in the privacy notice',
       source: 'ireland-landing',
       page: window.location.pathname,
       referrer: document.referrer || '',

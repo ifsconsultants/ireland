@@ -35,7 +35,15 @@ function doPost(e) {
       clean_(data.referrer),
       clean_(data.submittedAt),
       'New',
-      ''
+      [
+        ['University', data.university], ['Help requested', data.help],
+        ['Country of residence', data.residence], ['Preferred intake', data.intake],
+        ['Qualification', data.qualification], ['Year completed', data.completionYear],
+        ['Course', data.course], ['Contact method', data.contactMethod],
+        ['Contact time', data.contactTime],
+        ['Updates consent', typeof data.updates === 'boolean' ? (data.updates ? 'Yes' : 'No') : '']
+      ].filter(function (entry) { return clean_(entry[1]); })
+        .map(function (entry) { return entry[0] + ': ' + clean_(entry[1]); }).join('\n')
     ]);
     return json_({ ok: true });
   } catch (err) {
