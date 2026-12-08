@@ -332,3 +332,12 @@
 .study-plan-note { margin: 0; text-align: center; color: #455563; font-size: 12px; }
 .study-plan-form .msg:empty { display: none; }
 @media (max-width: 360px) { .study-plan-row { grid-template-columns: minmax(0, 1fr); } }
+
+/* Why Ireland: two notes + global company stats */
+.grid3.grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 760px) { .grid3.grid-2 { grid-template-columns: minmax(0, 1fr); } }
+.fact-block { margin-top: 56px; padding-top: 40px; border-top: 1px solid #CFE6BE; }
+.fact-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
+.fact-list li { padding: 14px 0; border-bottom: 1px dashed #B9D9A6; font-size: 16px; color: var(--ink); }
+.fact-list strong { font-size: 24px; font-weight: 800; color: #2E8B3E; margin-right: 8px; }
+@media (max-width: 640px) { .fact-list { grid-template-columns: minmax(0, 1fr); } }
