@@ -336,8 +336,8 @@
 /* Why Ireland: two notes + global company stat cards */
 .grid3.grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 760px) { .grid3.grid-2 { grid-template-columns: minmax(0, 1fr); } }
-.fact-block { margin-top: 56px; padding-top: 40px; border-top: 1px solid #CFE6BE; }
-.stat-grid { gap: 44px 36px; }
+.fact-block { margin-top: 0; }
+.stat-grid { gap: 44px 36px; margin-top: 8px; }
 .stat-card { padding-top: 36px; }
 .stat-card .note-num { font-size: 40px; white-space: nowrap; }
 @media (min-width: 861px) { .stat-wide { grid-column: 1 / -1; } }
