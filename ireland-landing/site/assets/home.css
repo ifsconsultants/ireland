@@ -230,6 +230,24 @@
 .pos-r .road-card { left: 52px; }
 .pos-l .road-card { right: 52px; }
 
+/* Step animation: badge pops in, card slides out from the road */
+.js .road-step.reveal { transform: none; transition: none; }
+.js .road-num { transform: translate(-50%, -50%) scale(.3); opacity: 0; transition: transform .6s cubic-bezier(.34, 1.56, .64, 1), opacity .4s ease; transition-delay: calc(var(--delay, 0ms) + 80ms); }
+.js .road-card { opacity: 0; transition: opacity .6s ease, transform .7s var(--ease); transition-delay: calc(var(--delay, 0ms) + 250ms); }
+.js .pos-r .road-card { transform: translateX(-28px); }
+.js .pos-l .road-card { transform: translateX(28px); }
+.js .road-step.is-visible .road-num { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+.js .road-step.is-visible .road-card { opacity: 1; transform: none; }
+.js .road-step.is-visible .road-num::after {
+  content: ""; position: absolute; inset: -6px; border-radius: 999px; border: 2px solid var(--lime);
+  animation: road-pulse 2.4s ease-out 1.2s infinite;
+}
+@keyframes road-pulse { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(1.8); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .js .road-num, .js .road-card { transition: none; transform: none; opacity: 1; }
+  .js .road-step.is-visible .road-num::after { animation: none; display: none; }
+}
+
 @media (max-width: 860px) {
   .road { height: auto; }
   .road-svg { display: none; }
