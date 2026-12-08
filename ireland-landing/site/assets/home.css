@@ -339,6 +339,5 @@
 .fact-block { margin-top: 56px; padding-top: 40px; border-top: 1px solid #CFE6BE; }
 .stat-grid { gap: 44px 36px; }
 .stat-card { padding-top: 36px; }
-.stat-card .note-num { font-size: 52px; }
-.stat-text { font-size: 16px; font-weight: 600; color: var(--ink); line-height: 1.45; }
+.stat-card .note-num { font-size: 40px; white-space: nowrap; }
 @media (min-width: 861px) { .stat-wide { grid-column: 1 / -1; } }
