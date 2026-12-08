@@ -438,7 +438,8 @@
         <h2>Get your free Ireland study plan</h2>
         <p class="study-plan-intro">Share your details and an IFS counsellor will contact you about your study plans.</p>
         <div id="ifs-form-slot"></div>
-        <form id="ifs-form" novalidate class="form study-plan-form">
+        <form id="ifs-form" name="ifs-enquiry" method="POST" action="/" data-netlify="true" netlify-honeypot="website" novalidate class="form study-plan-form">
+          <input type="hidden" name="form-name" value="ifs-enquiry">
           <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
           <label class="field">How can we help?
             <select name="help">

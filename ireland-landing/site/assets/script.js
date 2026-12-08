@@ -134,7 +134,6 @@
 
     if (!ok) { say('Check the highlighted fields.', true); return; }
     if (!consent) { say('Tick the consent box so we can contact you.', true); return; }
-    if (!FORM_ENDPOINT) { say('The enquiry form is not connected yet. Please email the IFS Ireland team directly.', true); return; }
 
     btn.disabled = true;
     btn.innerHTML = '<span class="spinner" aria-hidden="true"></span>Sending';
@@ -162,15 +161,30 @@
       submittedAt: new Date().toISOString()
     };
 
-    // text/plain avoids a CORS preflight, which Apps Script cannot answer.
-    fetch(FORM_ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(payload)
-    })
-      .then(function (res) { return res.json(); })
-      .then(function (data) {
-        if (!data || data.ok !== true) throw new Error((data && data.error) || 'rejected');
+    var sent;
+    if (FORM_ENDPOINT) {
+      // Google Sheets (Apps Script). text/plain avoids a CORS preflight, which Apps Script cannot answer.
+      sent = fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      })
+        .then(function (res) { return res.json(); })
+        .then(function (data) {
+          if (!data || data.ok !== true) throw new Error((data && data.error) || 'rejected');
+        });
+    } else {
+      // Netlify Forms: post the form as a standard form submission.
+      sent = fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(new FormData(form)).toString()
+      })
+        .then(function (res) { if (!res.ok) throw new Error('rejected'); });
+    }
+
+    sent
+      .then(function () {
         form.reset();
         window.location.href = THANK_YOU_URL;
       })
