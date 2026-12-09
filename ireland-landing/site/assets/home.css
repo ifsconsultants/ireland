@@ -395,9 +395,9 @@
 .dark-panel .card .eyebrow { color: #9A4A08; }
 .dark-panel .card h3 { color: #1b1b1b; }
 .dark-panel .card p.muted { color: #5a3410; padding-right: 56px; }
-.card-arrow { position: absolute; right: 22px; bottom: 22px; width: 56px; height: 56px; border-radius: 999px; background: #1a1a1a; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 22px; transition: transform .35s var(--ease); }
+.card-arrow { position: absolute; right: 22px; bottom: 22px; width: 56px; height: 56px; border-radius: 999px; background: #1a1a1a; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 22px; transition: transform .35s var(--ease), background-color .35s var(--ease); }
 .dark-panel .card:hover { transform: translateY(-6px); }
-.dark-panel .card:hover .card-arrow { transform: rotate(45deg); }
+.dark-panel .card:hover .card-arrow { transform: rotate(45deg); background: var(--flag-orange); }
 .dark-panel .grid3 { gap: 20px; }
 @media (prefers-reduced-motion: reduce) { .dark-panel .card, .card-arrow { transition: none; } .dark-panel .card:hover, .dark-panel .card:hover .card-arrow { transform: none; } }
 
