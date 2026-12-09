@@ -422,12 +422,17 @@
 .footer-col a:hover, .footer-col a:focus-visible { color: #FF8200; transform: translateX(4px); }
 @media (max-width: 760px) { .footer-top { grid-template-columns: 1fr; gap: 32px; } }
 
-/* Quick support: floating Call and WhatsApp buttons on the right */
-.quick-support { position: fixed; right: 18px; bottom: 22px; display: flex; flex-direction: column; gap: 12px; z-index: 60; }
+/* Quick support: floating Call and WhatsApp pills on the right, with pulse and sliding labels */
+.quick-support { position: fixed; right: 18px; bottom: 22px; display: flex; flex-direction: column; align-items: flex-end; gap: 14px; z-index: 60; }
 .quick-support[hidden], .qs-btn[hidden] { display: none; }
-.qs-btn { width: 56px; height: 56px; border-radius: 999px; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 24px rgba(0, 0, 0, .22); transition: transform .3s var(--ease); }
-.qs-btn svg { width: 26px; height: 26px; fill: #fff; }
-.qs-btn:hover, .qs-btn:focus-visible { transform: scale(1.08); }
-.qs-whatsapp { background: #25D366; }
-.qs-call { background: #FF8200; }
-@media (prefers-reduced-motion: reduce) { .qs-btn { transition: none; } }
+.qs-btn { position: relative; display: flex; align-items: center; height: 58px; padding: 0; border-radius: 999px; color: #fff; text-decoration: none; font-weight: 700; font-size: 15px; box-shadow: 0 14px 28px rgba(0, 0, 0, .25); transition: transform .35s var(--ease), box-shadow .35s var(--ease), padding .35s var(--ease); }
+.qs-btn::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: inherit; z-index: -1; animation: qs-pulse 2.4s ease-out infinite; }
+.qs-btn svg { width: 58px; height: 58px; flex: 0 0 58px; padding: 16px; box-sizing: border-box; fill: #fff; }
+.qs-label { max-width: 0; overflow: hidden; white-space: nowrap; opacity: 0; transition: max-width .45s var(--ease), opacity .3s ease, padding .45s var(--ease); }
+.qs-btn:hover, .qs-btn:focus-visible { transform: translateX(-4px); box-shadow: 0 18px 34px rgba(0, 0, 0, .3); }
+.qs-btn:hover .qs-label, .qs-btn:focus-visible .qs-label { max-width: 180px; opacity: 1; padding-right: 20px; }
+.qs-whatsapp { background: linear-gradient(135deg, #3BE07F, #0E8F4C); }
+.qs-call { background: linear-gradient(135deg, #FFB347, #FF6A00); }
+@keyframes qs-pulse { 0% { transform: scale(1); opacity: .55; } 100% { transform: scale(1.55); opacity: 0; } }
+@media (max-width: 560px) { .quick-support { right: 12px; bottom: 16px; gap: 10px; } .qs-btn svg { width: 52px; height: 52px; flex-basis: 52px; } .qs-btn { height: 52px; } }
+@media (prefers-reduced-motion: reduce) { .qs-btn, .qs-label { transition: none; } .qs-btn::before { animation: none; } }
