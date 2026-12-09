@@ -197,7 +197,7 @@
 })();
 
 /* Quick support: floating Call and WhatsApp buttons. Fill in the numbers below. */
-(function () {
+document.addEventListener('DOMContentLoaded', function () {
   var SUPPORT_PHONE = '+91 7036319256';
   var SUPPORT_WHATSAPP = '917036319256';
   var box = document.getElementById('quick-support');
@@ -213,4 +213,4 @@
     call.hidden = false;
   }
   box.hidden = !(SUPPORT_PHONE || SUPPORT_WHATSAPP);
-})();
+});
