@@ -437,18 +437,6 @@
 @media (max-width: 560px) { .quick-support { right: 12px; bottom: 16px; gap: 10px; } .qs-btn svg { width: 52px; height: 52px; flex-basis: 52px; } .qs-btn { height: 52px; } }
 @media (prefers-reduced-motion: reduce) { .qs-btn, .qs-label { transition: none; } .qs-btn::before { animation: none; } }
 
-/* Counselling form: submit button with "Talk to a counsellor" call link beside it */
-.submit-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 4px; }
-.submit-row .btn-block { flex: 1 1 220px; width: auto; margin-top: 0; }
-.counsellor-call { display: inline-flex; align-items: center; gap: 12px; padding: 6px 16px 6px 6px; border-radius: 999px; background: #EEF5FC; color: var(--ink); text-decoration: none; transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
-.counsellor-call:hover, .counsellor-call:focus-visible { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(47, 111, 219, .15); }
-.cc-icon { width: 46px; height: 46px; border-radius: 999px; background: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(16, 43, 73, .08); flex: 0 0 46px; }
-.cc-icon svg { width: 20px; height: 20px; fill: #2F6FDB; }
-.cc-text { display: flex; flex-direction: column; line-height: 1.25; }
-.cc-text small { font-size: 12px; color: var(--muted); }
-.cc-text strong { font-size: 15px; color: #102b49; }
-@media (max-width: 480px) { .submit-row .counsellor-call { width: 100%; justify-content: center; } }
-
 /* Header: call a counsellor link beside Free counselling */
 .header-call { display: inline-flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; white-space: nowrap; margin-left: auto; padding: 6px 12px 6px 6px; border-radius: 999px; transition: background-color .3s ease; }
 .header-call:hover, .header-call:focus-visible { background: rgba(255, 255, 255, .1); }
