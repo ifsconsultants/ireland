@@ -163,8 +163,6 @@
 .cta-band .btn { background: var(--lime); }
 
 /* Footer */
-.footer { padding-top: 48px; padding-bottom: 24px; margin-top: 40px; }
-.footer > div { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 24px; align-items: center; }
 
 /* Pinned-note board (Why Ireland): ruled paper, tilted pastel notes with pins */
 .board {
@@ -410,3 +408,18 @@
 .dark-panel .card-stack .l2 { top: 0; left: 26px; right: 26px; background: #FFB96A; }
 .dark-panel .card-stack .shot { position: absolute; left: 6px; right: 6px; bottom: 0; top: 18px; width: calc(100% - 12px); height: calc(100% - 18px); object-fit: cover; border-radius: 14px; box-shadow: 0 10px 22px rgba(120, 60, 0, .25); transition: transform .45s var(--ease); }
 .dark-panel .card:hover .card-stack .shot { transform: translateY(-4px); }
+
+/* Site footer: dark panel with logo, link columns and copyright row */
+.site-footer { margin-top: 64px; background: #141E19; color: #cfd9d3; border-radius: 28px 28px 0 0; padding: 56px 0 28px; }
+.footer-inner { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.footer-top { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 40px; }
+.footer-brand p { margin: 16px 0 0; font-size: 14px; line-height: 1.6; color: #9fb0a6; max-width: 340px; }
+.footer-logo { display: block; width: 72px; height: 72px; background: #fff; border-radius: 16px; padding: 4px; }
+.footer-col { display: flex; flex-direction: column; gap: 10px; }
+.footer-col h4 { margin: 0 0 6px; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: #fff; position: relative; padding-bottom: 12px; }
+.footer-col h4::after { content: ""; position: absolute; left: 0; bottom: 0; width: 28px; height: 3px; border-radius: 3px; background: #FF8200; }
+.footer-col a { color: #cfd9d3; text-decoration: none; font-size: 15px; width: fit-content; transition: color .25s ease, transform .25s ease; }
+.footer-col a:hover, .footer-col a:focus-visible { color: #FF8200; transform: translateX(4px); }
+.footer-bottom { margin-top: 44px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .12); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 13px; color: #9fb0a6; }
+.footer-tag { display: inline-flex; align-items: center; gap: 8px; color: #fff; font-weight: 700; }
+@media (max-width: 760px) { .footer-top { grid-template-columns: 1fr; gap: 32px; } }
