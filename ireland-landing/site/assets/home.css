@@ -402,11 +402,11 @@
 @media (prefers-reduced-motion: reduce) { .dark-panel .card, .card-arrow { transition: none; } .dark-panel .card:hover, .dark-panel .card:hover .card-arrow { transform: none; } }
 
 /* Scholarships: stacked-paper photo previews at the top of each card */
-.dark-panel .card-stack { position: relative; height: 160px; margin: -4px -6px 22px; }
+.dark-panel .card-stack { position: relative; height: 190px; margin: -4px -6px 22px; }
 .dark-panel .card-stack .layer { position: absolute; left: 22px; right: 22px; top: 0; height: 100%; border-radius: 14px; background: #FFD0A0; }
 .dark-panel .card-stack .l1 { top: 10px; left: 14px; right: 14px; background: #FFC47E; }
 .dark-panel .card-stack .l2 { top: 0; left: 26px; right: 26px; background: #FFB96A; }
-.dark-panel .card-stack .shot { position: absolute; left: 6px; right: 6px; bottom: 0; top: 18px; width: calc(100% - 12px); height: calc(100% - 18px); object-fit: cover; border-radius: 14px; box-shadow: 0 10px 22px rgba(120, 60, 0, .25); transition: transform .45s var(--ease); }
+.dark-panel .card-stack .shot { position: absolute; left: 16px; right: 16px; top: 20px; bottom: 14px; width: calc(100% - 32px); height: calc(100% - 34px); object-fit: contain; background: #FFF6EC; border-radius: 12px; padding: 6px; box-sizing: border-box; box-shadow: 0 10px 22px rgba(120, 60, 0, .25); transition: transform .45s var(--ease); }
 .dark-panel .card:hover .card-stack .shot { transform: translateY(-4px); }
 
 /* Site footer: dark panel with logo, link columns and copyright row */
