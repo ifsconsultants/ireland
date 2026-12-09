@@ -445,6 +445,5 @@
 .header-call-text { display: flex; flex-direction: column; line-height: 1.25; }
 .header-call-text small { font-size: 12px; font-weight: 500; color: #5b6b7b; }
 .header-call-text strong { font-size: 15px; font-weight: 800; color: #102b49; }
-.header-cta { background: #F9C02E; color: #141E19; }
-.header-cta:hover { background: #FFCD4D; }
+.header-cta { background: var(--lime); color: #141E19; }
 @media (max-width: 1000px) { .header-call-text { display: none; } .header-call { padding: 6px; } }
