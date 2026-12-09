@@ -448,3 +448,10 @@
 .cc-text small { font-size: 12px; color: var(--muted); }
 .cc-text strong { font-size: 15px; color: #102b49; }
 @media (max-width: 480px) { .submit-row .counsellor-call { width: 100%; justify-content: center; } }
+
+/* Header: call a counsellor link beside Free counselling */
+.header-call { display: inline-flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; white-space: nowrap; margin-left: auto; padding: 6px 12px 6px 6px; border-radius: 999px; transition: background-color .3s ease; }
+.header-call:hover, .header-call:focus-visible { background: rgba(255, 255, 255, .1); }
+.header-call-icon { width: 36px; height: 36px; border-radius: 999px; background: var(--lime); display: flex; align-items: center; justify-content: center; flex: 0 0 36px; }
+.header-call-icon svg { width: 18px; height: 18px; fill: #141E19; }
+@media (max-width: 1000px) { .header-call-text { display: none; } .header-call { padding: 6px; } }
