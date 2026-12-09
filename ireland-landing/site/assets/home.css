@@ -391,7 +391,7 @@
 .dark-panel .chip { background: #333; color: var(--flag-orange); }
 .dark-panel .section-title { color: #fff; }
 .dark-panel .section-title em { color: var(--flag-orange); font-style: normal; }
-.dark-panel .card { position: relative; background: var(--lime); border: 0; border-radius: 18px; box-shadow: none; color: #1b1b1b; min-height: 280px; padding: 26px 26px 30px; transition: transform .45s var(--ease), background-color .45s var(--ease); }
+.dark-panel .card { position: relative; background: #EBF7E3; border: 0; border-radius: 18px; box-shadow: none; color: #1b1b1b; min-height: 280px; padding: 26px 26px 30px; transition: transform .45s var(--ease), background-color .45s var(--ease); }
 .dark-panel .card .eyebrow { color: #9A4A08; }
 .dark-panel .card h3 { color: #1b1b1b; }
 .dark-panel .card p.muted { color: #5a3410; padding-right: 56px; }
@@ -403,9 +403,9 @@
 
 /* Scholarships: stacked-paper photo previews at the top of each card */
 .dark-panel .card-stack { position: relative; aspect-ratio: 1.25; margin: -4px -6px 22px; }
-.dark-panel .card-stack .layer { position: absolute; left: 22px; right: 22px; top: 0; height: 40px; border-radius: 14px 14px 0 0; background: #D4F7B8; }
-.dark-panel .card-stack .l1 { top: 8px; left: 14px; right: 14px; height: 36px; background: #BDF28F; }
-.dark-panel .card-stack .l2 { top: 0; left: 26px; right: 26px; height: 30px; background: #A9EC74; }
+.dark-panel .card-stack .layer { position: absolute; left: 22px; right: 22px; top: 0; height: 40px; border-radius: 14px 14px 0 0; background: #D6EEC9; }
+.dark-panel .card-stack .l1 { top: 8px; left: 14px; right: 14px; height: 36px; background: #C8E8B6; }
+.dark-panel .card-stack .l2 { top: 0; left: 26px; right: 26px; height: 30px; background: #B9E2A6; }
 .dark-panel .card-stack .shot { position: absolute; left: 16px; right: 16px; top: 20px; bottom: 14px; width: calc(100% - 32px); height: calc(100% - 34px); object-fit: cover; object-position: center; background: none; border-radius: 12px; padding: 0; box-sizing: border-box; box-shadow: 0 10px 22px rgba(120, 60, 0, .25); transition: transform .45s var(--ease); }
 .dark-panel .card:hover .card-stack .shot { transform: translateY(-4px); }
 
