@@ -409,3 +409,16 @@
 .dark-panel .card.feature .card-arrow { color: #fff; }
 .dark-panel .grid3 { gap: 20px; }
 @media (prefers-reduced-motion: reduce) { .dark-panel .card, .card-arrow { transition: none; } .dark-panel .card:hover, .dark-panel .card:hover .card-arrow { transform: none; } }
+
+/* Scholarships: stacked-paper photo previews at the top of each card */
+.dark-panel .card-stack { position: relative; height: 160px; margin: -4px -6px 22px; }
+.dark-panel .card-stack .layer { position: absolute; left: 22px; right: 22px; top: 0; height: 100%; border-radius: 14px; background: #3c3c3c; }
+.dark-panel .card-stack .l1 { top: 10px; left: 14px; right: 14px; background: #4a4a4a; }
+.dark-panel .card-stack .l2 { top: 0; left: 26px; right: 26px; background: #565656; }
+.dark-panel .card-stack .shot { position: absolute; left: 6px; right: 6px; bottom: 0; top: 18px; width: calc(100% - 12px); height: calc(100% - 18px); object-fit: cover; border-radius: 14px; box-shadow: 0 10px 22px rgba(0, 0, 0, .35); }
+.dark-panel .card.feature .card-stack .l2 { background: #ff9a2e; }
+.dark-panel .card.feature .card-stack .l1 { background: #ffa84d; }
+.dark-panel .card:hover .card-stack .l2 { background: #ff9a2e; }
+.dark-panel .card:hover .card-stack .l1 { background: #ffa84d; }
+.dark-panel .card-stack .shot { transition: transform .45s var(--ease); }
+.dark-panel .card:hover .card-stack .shot { transform: translateY(-4px); }
