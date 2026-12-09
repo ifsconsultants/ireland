@@ -401,7 +401,10 @@
 .dark-panel .card.feature .eyebrow, .dark-panel .card.feature h3 { color: #1b1b1b; }
 .dark-panel .card.feature p.muted { color: #2a1a05; }
 .card-arrow { position: absolute; right: 22px; bottom: 22px; width: 56px; height: 56px; border-radius: 999px; background: #1a1a1a; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 22px; transition: transform .35s var(--ease); }
-.dark-panel .card:hover { transform: translateY(-6px); }
+.dark-panel .card:hover { transform: translateY(-6px); background: var(--flag-orange); }
+.dark-panel .card:hover .eyebrow, .dark-panel .card:hover h3 { color: #1b1b1b; }
+.dark-panel .card:hover p.muted { color: #2a1a05; }
+.dark-panel .card:hover .card-arrow { background: #1a1a1a; color: #fff; }
 .dark-panel .card:hover .card-arrow { transform: rotate(45deg); }
 .dark-panel .card.feature .card-arrow { color: #fff; }
 .dark-panel .grid3 { gap: 20px; }
