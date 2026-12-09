@@ -440,8 +440,8 @@
 /* Header: call a counsellor pill and yellow Free Counselling button */
 .header-call { display: inline-flex; align-items: center; gap: 12px; margin-left: auto; padding: 6px 18px 6px 6px; border-radius: 999px; background: #EEF5FC; color: #102b49; text-decoration: none; white-space: nowrap; transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
 .header-call:hover, .header-call:focus-visible { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0, 0, 0, .18); }
-.header-call-icon { width: 42px; height: 42px; border-radius: 999px; background: #fff; display: flex; align-items: center; justify-content: center; flex: 0 0 42px; box-shadow: 0 4px 10px rgba(16, 43, 73, .08); }
-.header-call-icon svg { width: 20px; height: 20px; fill: #2F6FDB; }
+.header-call-icon { width: 42px; height: 42px; border-radius: 999px; background: #2F6FDB; display: flex; align-items: center; justify-content: center; flex: 0 0 42px; box-shadow: 0 4px 10px rgba(16, 43, 73, .08); }
+.header-call-icon svg { width: 20px; height: 20px; fill: #fff; }
 .header-call-text { display: flex; flex-direction: column; line-height: 1.25; }
 .header-call-text small { font-size: 12px; font-weight: 500; color: #5b6b7b; }
 .header-call-text strong { font-size: 15px; font-weight: 800; color: #102b49; }
