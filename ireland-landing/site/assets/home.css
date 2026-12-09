@@ -371,3 +371,19 @@
 .plan-link { margin-top: auto; padding-top: 10px; display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font-weight: 600; font-size: 15px; text-decoration: none; }
 .plan-link span { color: #3DBB2A; font-size: 18px; transition: transform .25s var(--ease); }
 .plan-link:hover span { transform: translateX(4px); }
+
+/* Plan ahead card motion: entrance, hover lift, icon bob, accent grows */
+.plan-card { transition: transform .45s var(--ease), box-shadow .45s var(--ease), background-color .45s var(--ease); }
+.plan-card::before { transform-origin: top; transition: height .45s var(--ease), top .45s var(--ease); }
+.plan-icon { transition: transform .5s var(--ease); }
+.js .plan-card.reveal.is-visible:hover { transform: translateY(-6px); box-shadow: 0 18px 32px rgba(19, 32, 25, .10); background: #fff; }
+.plan-card:hover::before { height: 96px; top: 26px; }
+.plan-card:hover .plan-icon { transform: translateY(-4px) rotate(-6deg); }
+.plan-card:hover .plan-link span { transform: translateX(4px); }
+@keyframes plan-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+.js .plan-card.is-visible .plan-icon { animation: plan-bob 4s ease-in-out infinite; animation-delay: var(--delay, 0ms); }
+.js .plan-card.is-visible:hover .plan-icon { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .plan-card, .plan-icon, .plan-card::before, .plan-link span { transition: none; animation: none; }
+  .js .plan-card.reveal.is-visible:hover { transform: none; }
+}
