@@ -51,7 +51,7 @@
     url("img/ireland-scholarship-hero.webp") center top / cover no-repeat;
 }
 .hero-copy { text-align: center; }
-.hero-kicker { display: inline-flex; align-items: center; gap: 10px; margin: 0; padding: 9px 22px; border-radius: 999px; background: #06583e; color: #fff; font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.hero-kicker { display: inline-flex; align-items: center; gap: 10px; margin: 0; padding: 9px 22px; border-radius: 999px; background: var(--lime); color: #141E19; font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
 .hero h1 { margin: 12px 0 8px; color: #b94c0e; font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-size: clamp(42px, 5.9vw, 88px); font-weight: 900; line-height: 1; letter-spacing: -.02em; text-transform: uppercase; text-wrap: balance; }
 .hero-lead { margin: 0; font-size: clamp(16px, 2vw, 23px); font-weight: 700; }
 .hero-lead strong { color: #06583e; }
