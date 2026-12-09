@@ -198,8 +198,8 @@
 
 /* Quick support: floating Call and WhatsApp buttons. Fill in the numbers below. */
 (function () {
-  var SUPPORT_PHONE = '';      // e.g. '+91 98765 43210'
-  var SUPPORT_WHATSAPP = '';   // digits only with country code, e.g. '919876543210'
+  var SUPPORT_PHONE = '+91 7036319256';
+  var SUPPORT_WHATSAPP = '917036319256';
   var box = document.getElementById('quick-support');
   if (!box) return;
   var wa = document.getElementById('qs-whatsapp');
