@@ -195,3 +195,22 @@
       });
   });
 })();
+
+/* Quick support: floating Call and WhatsApp buttons. Fill in the numbers below. */
+(function () {
+  var SUPPORT_PHONE = '';      // e.g. '+91 98765 43210'
+  var SUPPORT_WHATSAPP = '';   // digits only with country code, e.g. '919876543210'
+  var box = document.getElementById('quick-support');
+  if (!box) return;
+  var wa = document.getElementById('qs-whatsapp');
+  var call = document.getElementById('qs-call');
+  if (SUPPORT_WHATSAPP) {
+    wa.href = 'https://wa.me/' + SUPPORT_WHATSAPP.replace(/\D/g, '') + '?text=' + encodeURIComponent('Hi, I would like to know about studying in Ireland.');
+    wa.hidden = false;
+  }
+  if (SUPPORT_PHONE) {
+    call.href = 'tel:' + SUPPORT_PHONE.replace(/[^\d+]/g, '');
+    call.hidden = false;
+  }
+  box.hidden = !(SUPPORT_PHONE || SUPPORT_WHATSAPP);
+})();

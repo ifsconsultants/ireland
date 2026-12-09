@@ -421,3 +421,13 @@
 .footer-col a { color: #cfd9d3; text-decoration: none; font-size: 15px; width: fit-content; transition: color .25s ease, transform .25s ease; }
 .footer-col a:hover, .footer-col a:focus-visible { color: #FF8200; transform: translateX(4px); }
 @media (max-width: 760px) { .footer-top { grid-template-columns: 1fr; gap: 32px; } }
+
+/* Quick support: floating Call and WhatsApp buttons on the right */
+.quick-support { position: fixed; right: 18px; bottom: 22px; display: flex; flex-direction: column; gap: 12px; z-index: 60; }
+.quick-support[hidden], .qs-btn[hidden] { display: none; }
+.qs-btn { width: 56px; height: 56px; border-radius: 999px; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 24px rgba(0, 0, 0, .22); transition: transform .3s var(--ease); }
+.qs-btn svg { width: 26px; height: 26px; fill: #fff; }
+.qs-btn:hover, .qs-btn:focus-visible { transform: scale(1.08); }
+.qs-whatsapp { background: #25D366; }
+.qs-call { background: #FF8200; }
+@media (prefers-reduced-motion: reduce) { .qs-btn { transition: none; } }
