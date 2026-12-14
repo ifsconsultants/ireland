@@ -26,7 +26,7 @@ function doPost(e) {
     sheet.appendRow([
       Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyy-MM-dd HH:mm:ss'),
       clean_(data.name),
-      clean_(data.email).toLowerCase(),
+      '', // email is no longer collected; column kept so existing sheet headers still line up
       clean_(data.phone),
       data.consent === true ? 'Yes' : 'No',
       clean_(data.consentText),
@@ -37,7 +37,8 @@ function doPost(e) {
       'New',
       [
         ['University', data.university], ['Help requested', data.help],
-        ['Country of residence', data.residence], ['Preferred intake', data.intake],
+        ['Preferred intake', data.intake], ['Branch / major', data.branch],
+        ['Work experience', data.workExperience],
         ['Qualification', data.qualification], ['Year completed', data.completionYear],
         ['Course', data.course], ['Contact method', data.contactMethod],
         ['Contact time', data.contactTime],
@@ -67,8 +68,6 @@ function parsePayload_(e) {
 function validate_(d) {
   if (!d || typeof d !== 'object') return 'bad-request';
   if (!clean_(d.name)) return 'name-required';
-  var email = clean_(d.email);
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return 'email-invalid';
   if (clean_(d.phone).replace(/\D/g, '').length < 7) return 'phone-invalid';
   if (d.consent !== true) return 'consent-required';
   return null;

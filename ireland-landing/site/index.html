@@ -480,9 +480,6 @@
           <label class="field">Full name <span class="required-mark" aria-hidden="true">*</span>
             <input type="text" name="name" required autocomplete="name">
           </label>
-          <label class="field">Email <span class="required-mark" aria-hidden="true">*</span>
-            <input type="email" name="email" required autocomplete="email">
-          </label>
           <div>
             <label class="field" for="study-phone">Phone / WhatsApp number <span class="required-mark" aria-hidden="true">*</span></label>
             <div class="study-plan-phone">
@@ -498,13 +495,13 @@
             </div>
           </div>
           <div class="study-plan-row">
-            <label class="field">Country of residence
-              <input type="text" name="residence" autocomplete="country-name" value="India">
-            </label>
             <label class="field">Preferred Ireland intake
               <select name="intake">
-                <option>September 2027</option><option>January 2027</option><option>January 2028</option><option>Not sure yet</option>
+                <option>September 2027</option><option>May 2027</option><option>January 2028</option><option>Not sure yet</option>
               </select>
+            </label>
+            <label class="field">Branch / major
+              <input type="text" name="branch" placeholder="e.g. Computer Science, Business, Nursing">
             </label>
           </div>
           <div class="study-plan-row">
@@ -517,6 +514,13 @@
               <input type="text" name="completionYear" inputmode="numeric" maxlength="4" placeholder="e.g. 2026">
             </label>
           </div>
+          <fieldset class="choice-field">
+            <legend>Do you have work experience?</legend>
+            <div class="choice-options">
+              <label><input type="radio" name="workExperience" value="Yes"> Yes</label>
+              <label><input type="radio" name="workExperience" value="No"> No</label>
+            </div>
+          </fieldset>
           <label class="field">Preferred course or subject area
             <input type="text" name="course" placeholder="e.g. MSc Data Science, MBA, Nursing">
           </label>

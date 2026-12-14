@@ -106,7 +106,7 @@
     input.setAttribute('aria-invalid', bad ? 'true' : 'false');
   }
 
-  ['name', 'email', 'phone', 'completionYear'].forEach(function (key) {
+  ['name', 'phone', 'completionYear'].forEach(function (key) {
     form[key].addEventListener('input', function () { markInvalid(form[key], false); });
   });
 
@@ -117,14 +117,12 @@
     if (form.website && form.website.value) { window.location.href = THANK_YOU_URL; return; }
 
     var name = form.name.value.trim();
-    var email = form.email.value.trim();
     var number = form.phone.value.trim();
     var phone = number.startsWith('+') ? number : [form.dialCode.value, number].filter(Boolean).join(' ');
     var consent = form.consent.checked;
 
     var ok = true;
     markInvalid(form.name, !name); ok = ok && !!name;
-    markInvalid(form.email, !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)); ok = ok && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
     var validPhone = number.replace(/\D/g, '').length >= 7 && (form.dialCode.value || number.startsWith('+'));
     var year = form.completionYear.value.trim();
     var validYear = !year || /^\d{4}$/.test(year);
@@ -141,12 +139,12 @@
 
     var payload = {
       name: name,
-      email: email,
       phone: phone,
       university: university.value,
       help: form.help.value,
-      residence: form.residence.value.trim(),
       intake: form.intake.value,
+      branch: form.branch.value.trim(),
+      workExperience: (form.workExperience.value || ''),
       qualification: form.qualification.value,
       completionYear: year,
       course: form.course.value.trim(),

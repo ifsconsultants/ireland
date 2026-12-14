@@ -447,3 +447,11 @@
 .header-call-text strong { font-size: 13px; font-weight: 800; color: #06583e; }
 .header-cta { background: var(--lime); color: #141E19; }
 @media (max-width: 1000px) { .header-call-text { display: none; } .header-call { padding: 3px; } }
+
+/* Enquiry form: Yes / No choice for work experience */
+.choice-field { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.choice-field legend { padding: 0; margin-bottom: 6px; font-size: 14px; font-weight: 600; }
+.choice-options { display: flex; gap: 10px; flex-wrap: wrap; }
+.choice-options label { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-weight: 600; font-size: 14px; cursor: pointer; }
+.choice-options label:has(input:checked) { border-color: #06583e; background: #EBF7E3; color: #06583e; }
+.choice-options input { accent-color: #06583e; }
