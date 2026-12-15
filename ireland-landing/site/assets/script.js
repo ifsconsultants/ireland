@@ -212,3 +212,42 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   box.hidden = !(SUPPORT_PHONE || SUPPORT_WHATSAPP);
 });
+
+/* FAQ: smooth height and fade transitions when opening and closing */
+document.addEventListener('DOMContentLoaded', function () {
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = document.querySelectorAll('.faq details');
+
+  items.forEach(function (item) {
+    var summary = item.querySelector('summary');
+    var answer = item.querySelector('.answer');
+    var anim = null;
+    if (!summary || !answer) return;
+
+    summary.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (reduceMotion) { item.open = !item.open; return; }
+
+      if (anim) anim.cancel();
+
+      if (item.open) {
+        // Closing: animate height down, then hide
+        var startH = answer.offsetHeight;
+        anim = answer.animate(
+          [{ height: startH + 'px', opacity: 1 }, { height: '0px', opacity: 0 }],
+          { duration: 300, easing: 'cubic-bezier(.4,0,.2,1)' }
+        );
+        anim.onfinish = function () { item.open = false; anim = null; };
+      } else {
+        // Opening: reveal, then animate height up
+        item.open = true;
+        var endH = answer.offsetHeight;
+        anim = answer.animate(
+          [{ height: '0px', opacity: 0 }, { height: endH + 'px', opacity: 1 }],
+          { duration: 350, easing: 'cubic-bezier(.4,0,.2,1)' }
+        );
+        anim.onfinish = function () { anim = null; };
+      }
+    });
+  });
+});

@@ -455,3 +455,16 @@
 .choice-options label { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-weight: 600; font-size: 14px; cursor: pointer; }
 .choice-options label:has(input:checked) { border-color: #06583e; background: #EBF7E3; color: #06583e; }
 .choice-options input { accent-color: #06583e; }
+
+/* FAQ item transitions */
+.faq details.card { transition: box-shadow .35s var(--ease), border-color .35s var(--ease), transform .35s var(--ease); }
+.faq details.card:hover { box-shadow: 0 10px 28px rgba(20,30,25,.08); transform: translateY(-2px); }
+.faq details.card[open] { border-color: #A3F06E; }
+.faq details.card summary { transition: color .25s var(--ease); }
+.faq details.card summary:hover { color: var(--brand); }
+.faq details.card summary::after { transition: transform .35s var(--ease), background-color .25s var(--ease); }
+.faq details.card[open] summary::after { background: var(--mint); border-radius: 50%; }
+@media (prefers-reduced-motion: reduce) {
+  .faq details.card, .faq details.card summary, .faq details.card summary::after { transition: none; }
+  .faq details.card:hover { transform: none; }
+}
